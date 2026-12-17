@@ -25,6 +25,10 @@ module Processing
     #
     LANDSCAPE = :landscape
 
+    # Arrow for cursor
+    #
+    ARROW     = :arrow
+
     # @private
     def initialize(window)
       @window__ = window
@@ -620,6 +624,33 @@ module Processing
     #
     def windowOrientation(*orientations)
       @window__.orientations = orientations.flatten.uniq
+    end
+
+    # Shows the mouse cursor.
+    #
+    # @param [ARROW] type kind of the cursor
+    #
+    # @return [nil] nil
+    #
+    # @see https://processing.org/reference/cursor_.html
+    # @see https://p5js.org/reference/p5/cursor/
+    #
+    def cursor(type = ARROW)
+      raise ArgumentError, "invalid cursor type:#{type.inspect}" unless type == ARROW
+      @window__.cursor = :default
+      nil
+    end
+
+    # Hides the mouse cursor while it is over the window.
+    #
+    # @return [nil] nil
+    #
+    # @see https://processing.org/reference/noCursor_.html
+    # @see https://p5js.org/reference/p5/noCursor/
+    #
+    def noCursor()
+      @window__.cursor = :none
+      nil
     end
 
     # Returns the x position of the window.
